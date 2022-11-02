@@ -5,7 +5,7 @@ Userstat API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 - **appid** (*int*) - application id
 - **token** (*string*) - service or user token
 ### Required for specific methods
-- **transactid** (*string*) - for some methods (e.g. [ChangeStats](#changestats)) this id must be unique for the packet of changes, in the case of a re-call this allows to avoid mistakes
+- **transactid** (*int*) - for some methods (e.g. [ChangeStats](#changestats)) this id must be unique for the packet of changes, in the case of a re-call this allows to avoid mistakes
 - **userid** (*int*) some methods (e.g. [ChangeStats](#changestats)) needs unique user id
 - **\_\_body\_\_** (*json object*) - object with request parameters for the unlocks/stats data
 
@@ -29,7 +29,7 @@ The method sends session stats. The **token** parameter have to belong user with
     "token": "qWerty", // service token
     "userid": 126516991, // useser id, which stats changes
     "appid": 1197,
-    "transactid": "12345678",
+    "transactid": 12345678,
     "__body__": {
       "$mode": ["default"],
       "$tables": ["global"],
