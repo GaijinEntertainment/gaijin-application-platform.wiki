@@ -62,21 +62,8 @@ Click the arrow in the action field to pull up the editor.
 
 In the editor, you can add additional fields the table doesn't come with
 by default.
-Data is entered in the JSON format.
-
-Here is a stat formatted in JSON but following the stat format:
-
-```json
-{
-  "name": "test4",
-  "type": "INT",
-  "minValue": 6,
-  "window": 67,
-  "defValue": 446,
-  "leaderboard": false,
-  "onlyIncrement": true
-}
-```
+Data is entered in the JSON format.  
+More details about the stats format see [here](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-stats-format).
 
 When you're editing attributes, the `SAVE CHANGES` button activates.
 Click `SAVE CHANGES` when you're done editing.
@@ -181,30 +168,10 @@ Click the arrow in the action field to pull up the editor.
 
 In the editor, you can add additional fields the table doesn't come
 with by default.
-Data is entered in the JSON format.
+Data is entered in the JSON format.  
+More details about the unlock format see [here](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format).
 
-Here is an unlock formatted in JSON but following the unlock format:
-
-```json
-{
-  "name": "test4",
-  "table": "global",
-  "mode": "default",
-  "condition": "s.stat_name",
-  "stages": [
-    {
-      "progress": 1
-    }
-  ],
-  "type": "NORMAL",
-  "hidden": false,
-  "steamAchievement": false,
-  "showByAchvService": false,
-  "showForAll": false
-}
-```
-
-When you're editing attributes, the `SAVE CHANGES` button activates.
+While you're editing attributes, the `SAVE CHANGES` button activates.
 Click `SAVE CHANGES` when you're done editing.
 
 ![22](https://user-images.githubusercontent.com/113108555/189727327-a2e91c66-ada5-4095-93e9-6253d356a9bc.png)
@@ -257,8 +224,7 @@ If the file is invalid, you will get a server error message.
 
 The leaderboard tab gives you a read-only table view of the attributes
 in the table heading.
-To sort leaderboards, click a heading, after which the table will
-dynamically update.
+To sort leaderboards, click a heading.
 Leaderboards can be sorted by any field except `idx` and `nick`
 (they are sorted by the apples field by default).
 
