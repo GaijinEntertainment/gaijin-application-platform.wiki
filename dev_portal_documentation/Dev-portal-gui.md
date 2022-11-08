@@ -85,9 +85,6 @@ field disappears.
 
 If you clicked the delete button accidentally, click `NO` in the pop-up.
 
-> **Be careful about deleting stats**
-> If you create a new one, it will be a different stat.
-
 ![9](https://user-images.githubusercontent.com/113108555/189727297-6a14f1f9-fbd2-4db7-995d-eca409407880.png)
 
 ### 5. Downloading the config file
