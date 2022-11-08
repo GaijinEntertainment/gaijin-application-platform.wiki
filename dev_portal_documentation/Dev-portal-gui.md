@@ -1,21 +1,21 @@
 # Dev portal documentation
 
-1. User stats tab
+1. [User stats tab](#user-stats-tab)
   - Adding a stat
   - Editing a stat in the table
   - Editing a stat in the code editor
   - Deleting a stat
   - Downloading the config file
   - Uploading the config file
-2. Unlock tab
+2. [Unlock tab](#unlock-tab)
   - Adding an unlock
   - Editing an unlock in the table
   - Editing an unlock in the code editor
   - Deleting an unlock
   - Downloading the config file
   - Uploading the config file
-3. Leaderboard tab
-4. Configs tab
+3. [Leaderboard tab](#leaderboard-tab)
+4. [Configs tab](#configs-tab)
 
 ## User stats tab
 
