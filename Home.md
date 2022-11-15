@@ -7,7 +7,8 @@ Welcome to the GaijinApplicationPlatform wiki!
 * [Gui description](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-gui)
 * [Stats config format](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-stats-format)
 * [Unlocks config format](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format)
-* [Userstat Api](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api)
+* [Userstat API](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api)
+* [Leaderboard API](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Leaderboard-API)
 
 # Downloads
 * [Toolset Download](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/releases)
