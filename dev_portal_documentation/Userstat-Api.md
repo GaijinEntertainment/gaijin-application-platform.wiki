@@ -19,7 +19,7 @@ Also some methods use the same parameters:
 To avoid cheating, this methods is recomended to call from server and/or protected apps.
 
 ### **ChangeStats**
-The method sends session stats. The **token** parameter have to belong user with permissions to change stats. But the **userid** is the id of the user, which stats will change.
+Method for changing user statistics. The **token** parameter have to belong user with permissions to change stats. But the **userid** is the id of the user, which stats will change.
 ```js
 {
   "jsonrpc": "2.0",
@@ -379,6 +379,9 @@ The response contains unlock's data, grouped by names.
 - **progress** shows the current value of [condition](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format#unlocks-format) and the **nextStage** shows which condition's value needs to go up to the next stage. For example: **gems** unlock has the **nextStage** equal to 192, and the **stage** equal to 95. That means what the stage 96 can be got when the **progress** reaches 192.
 - **timestamp** is the time of last unlock update(e.g after the reward).
 - [**lastSeenStage**](#setlastseenunlocks)
+
+### **ClnChangeStats**
+Method for the awarding user by unlock.
 
 ### **GrantRewards**
 Method for the awarding user by unlock.
