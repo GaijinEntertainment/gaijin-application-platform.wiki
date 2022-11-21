@@ -39,7 +39,7 @@ To use and store statistics you need to add stats description to [stats config](
 **onlyIncrement** (*bool*) - if = true, the value of the stat cant decrease.  
 **leaderboard** (*bool*) - determines whether the stat should be displayed in the leaderboard.  
 **showForAll** (*bool*) - determines whether the stat should be visible to another user. To request another user statistics use [AnoGetStats action](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api#get-another-user-unlocks)  
-**allowChangeFromClient** (*bool*) - determines the possibility of changing stat by the client. **Attention** use this flag only for non-important statistics or at your own risk, because the client is not protected from hacking, so the statistics can be cheating by the user himself. For changing stat by client use action [ClnChangeStats](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api#change-stat-by-client)  
+**allowChangeFromClient** (*bool*) - determines the possibility of changing stat by the client. **Attention** use this flag only for non-important statistics or at your own risk, because the client is not protected from hacking, so the statistics can be cheating by the user himself. For changing stat by client use action [ClnChangeStats](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api#clnchangestats)  
 **meta** (*json object*) - field for custom game data. Can be used to pass arbitrary data to the game client. The value must be a json object  
 **condition** (*string*) - if set, the stat value calculate from other stats specified in condition. Calculable stats cant be set or change outside, if you try change, stat will remain unchanged.
 
