@@ -40,7 +40,7 @@ Method for changing user statistics. The **token** parameter have to belong user
 }
 ```
 Stats data placed in the **\_\_body\_\_** object.
-- **mode, tables** (*array of strings*) - parameters defining for which mode and table we want to change stats.
+- **$mode, $tables** (*array of strings*) - parameters defining for which mode and table we want to change stats.
 The next key/value pairs means stat_name/increment_value. In case of "kill"-stat there is an explicit form of increment argument. So "exp" stat will be increment by 1 and "kills" by 10.
 
 Another way to change stats is to use **"$set"**. In this case the value is assigned to the stat:
@@ -341,10 +341,45 @@ Method to request user's unlocks progress.
   "params": {
     "appid": 1197,
     "token": "qWerty"
+    "unlocks": ["level"] 
   }
 }
 ```
-Response:
+The parameter **unlocks** (*array of string*) work as filter by unlock name. If param value is **{}**, **[]**, **null** or absent - filter is empty, so all user unlocks for this filter type will be sent. If value is set, the only suitable unlocks will be added to the response.
+Response filtering by unlock name:
+```js
+{
+  "jsonrpc": "2.0",
+  "id": "20509a19-478a-421d-ba8c-8600b3f9004b",
+  "result": {
+    "personalUnlocks": {}, // currently not supported
+    "timestamp": 1666256920,
+    "unlocks": {
+      "level": {
+        "lastRewardedStage": 148,
+        "lastSeenStage": -1,
+        "nextStage": 2215,
+        "progress": 2208,
+        "stage": 148,
+        "timestamp": 1666250620
+      }
+    }
+  }
+}
+```
+Request without filter:
+```js
+{
+  "jsonrpc": "2.0",
+  "id": "ecdf8a03-a1bf-43f4-96eb-06550cdb63f9",
+  "method": "GetUnlocks",
+  "params": {
+    "appid": 1197,
+    "token": "qWerty"
+  }
+}
+```
+Response with all unlocks:
 ```js
 {
   "jsonrpc": "2.0",
@@ -373,6 +408,7 @@ Response:
   }
 }
 ```
+
 The response contains unlock's data, grouped by names.
 - **stage** value indicates current unlock's stage.
 - **lastRewardedStage** is the last rewarded stage. So if unlock is not [auto rewardable](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format#auto-rewarding-unlocks) and there is a difference with **stage**, you can reward [unlock manually](#grantrewards).
@@ -381,7 +417,62 @@ The response contains unlock's data, grouped by names.
 - [**lastSeenStage**](#setlastseenunlocks)
 
 ### **ClnChangeStats**
-Client method for changing the user's own statistics.
+Client method for changing own user statistics. Can change only stats with flag [allowChangeFromClient](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-stats-format#stats-format)
+The token parameter is user jwt token. External userid not allowed, action can change **only user own statistics**. Response contains user stats and unlocks.  
+```js
+{
+  "jsonrpc": "2.0",
+  "id": "092a4b0a-2857-478f-a5b9-c922df72fe2c",
+  "method": "ClnChangeStats",
+  "params": {
+    "token": "qWerty",
+    "appid": 1145,
+    "transactid": 12345678,
+    "__body__": {
+      "$filter": {"stats": ["level"], "unlocks": ["gem"]}, //add stat "level" and unlock "gem" to response 
+      "$mode": ["default"],
+      "$tables": ["global"],
+      "level": 1 // increase the level stat by 1
+    }
+  }
+} 
+```
+$mode, $tables (array of strings) - parameters defining for which mode and table we want to change stats, works like in [ChangeStats method](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api/_edit#changestats).  
+$filter - parameter defining response filter. It,s aggrigation of filter from GetStats and GetUnlocks methods, so filter can contains next fields:
+  * tables (*array of string*) - statistics tables which will be added to response
+  * modes (*array of string*) - statistics modes which will be added to response
+  * stats (*array of string*) - stat names which will be added to response
+  * unlocks (*array of string*) - unlock names which will be added to response
+
+Response:
+```js
+{
+  "id": "81acdf80-a423-4c62-8ffb-d3aee72ae164",
+  "jsonrpc": "2.0",
+  "result": {
+    "timestamp": 1669031289,
+    "stats": {
+      "global": {
+        "$index": 1,
+        "default": {
+          "level": 191
+        }
+      }
+    },
+    "personalUnlocks": {},
+    "unlocks": {
+      "gems": {
+        "lastRewardedStage": 94,
+        "lastSeenStage": -1,
+        "nextStage": 192,
+        "progress": 190,
+        "stage": 95,
+        "timestamp": 1666276680
+      }
+    }
+  }
+}
+```
 
 ### **GrantRewards**
 Method for the awarding user by unlock.
