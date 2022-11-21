@@ -11,4 +11,5 @@
   * [Stats config format](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-stats-format)  
   * [Unlocks config format](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format)  
   * [Userstat Api](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api)  
+  * [Leaderboard API](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Leaderboard-API)
 </details>
