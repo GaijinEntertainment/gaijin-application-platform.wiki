@@ -40,7 +40,7 @@ The method sends session stats. The **token** parameter have to belong user with
 }
 ```
 Stats data placed in the **\_\_body\_\_** object.
-- **mode, tables** (*string*) - parameters defining for which mode and table we want to change stats.
+- **mode, tables** (*array of strings*) - parameters defining for which mode and table we want to change stats.
 The next key/value pairs means stat_name/increment_value. In case of "kill"-stat there is an explicit form of increment argument. So "exp" stat will be increment by 1 and "kills" by 10.
 
 Another way to change stats is to use **"$set"**. In this case the value is assigned to the stat:
@@ -278,7 +278,7 @@ Method to request user statistics.
   }
 }
 ```
-The parameters **tables, modes, stats** (*string*) work as filter. If param value is **{}**, **[]**, **null** or absent - filter is empty, so all user stats for this filter type will be sent. If some values is set, the only suitable stats will be added to the response.
+The parameters **tables, modes, stats** (*array of string*) work as filter. If param value is **{}**, **[]**, **null** or absent - filter is empty, so all user stats for this filter type will be sent. If some values is set, the only suitable stats will be added to the response.
 
 <summary>Response on request without "params" <b>(without filters)</b></summary>
 
