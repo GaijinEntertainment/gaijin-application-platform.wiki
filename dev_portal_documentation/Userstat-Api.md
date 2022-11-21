@@ -381,7 +381,7 @@ The response contains unlock's data, grouped by names.
 - [**lastSeenStage**](#setlastseenunlocks)
 
 ### **ClnChangeStats**
-Method for the awarding user by unlock.
+Client method for changing the user's own statistics.
 
 ### **GrantRewards**
 Method for the awarding user by unlock.
