@@ -1,2 +1,178 @@
-WIP
+# Contact API
+Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).  
+### Required for all methods  
+- **token** (*string*) - user token  
+### Required for specific methods  
+- **appid** (*int*) - application id  
+- **requestorUid** - 
+- **groupName** -
+- **comment** -
+- **apprUid** - 
 
+Also some methods use the same parameters:  
+
+
+## Client methods  
+### Login
+```js
+{
+	"method": "cln_cs_login",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"appid": 1222,
+		"token": "user token"
+	}
+}
+```
+<details>
+<summary><b>Response</b></summary>
+
+```js
+{
+	"chardToken": 212969517706894,
+	"user_id": 118904911,
+	"nick": "a_lobanov_adm",
+	"login": {
+		"first": 1670923278,
+		"last": 1670926150
+	},
+	"externalid": []
+}
+```
+
+</details>
+
+## Get contact list
+
+```js
+{
+	"method": "cln_get_contact_lists_ext",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token"
+	}
+}
+```
+
+<details>
+<summary><b>Response</b></summary>
+
+```js
+{
+	"chardToken": 212969517706894,
+	"user_id": 118904911,
+	"nick": "a_lobanov_adm",
+	"login": {
+		"first": 1670923278,
+		"last": 1670926150
+	},
+	"externalid": []
+}
+```
+
+</details>
+
+### Friendship request
+```js
+{
+	"method": "cln_request_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token", //user who sends the friendship request
+    "apprUid": 77021043, //userid you want to add as a friend
+    "comment": "req_test", //just comment
+    "groupName": "TycoonCity" 
+	}
+}
+```
+
+### Approve friendship request
+```js
+{
+	"method": "cln_approve_request_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token", //user who approve the friendship
+    "requestorUid": 118904911, //user who sent the friendship request
+    "groupName": "TycoonCity"
+	}
+}
+```
+
+### Reject friendship request
+```js
+{
+	"method": "cln_reject_request_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token" //user who reject the friendship",
+    "requestorUid": 118904911, //user who sent the friendship request
+    "groupName": "TycoonCity",
+		"comment": "" // just comment
+	}
+}
+```
+
+### Cancel friendship request
+```js
+{
+	"method": "cln_cancel_request_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token", //user who sends the friendship request
+    "apprUid": 77021043, //user from the friendship request
+    "groupName": "TycoonCity"
+	}
+}
+```
+
+### Delete from friedlist
+```js
+{
+	"method": "cln_break_approval_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token", //user who delete the friend
+    "requestorUid": 118904911, //user to delete from the friendlist
+    "groupName": "TycoonCity",
+		"comment": "break_test"
+	}
+}
+```
+
+### Add to black list
+```js
+{
+	"method": "cln_blacklist_request_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token", 
+		"requestorUid": 118904911, //user to add to the blacklist
+		"groupName": "TycoonCity",
+		"comment": "black_test"
+	}
+}
+```
+
+### Remove from black list
+```js
+{
+	"method": "cln_remove_from_blacklist_for_contact",
+	"id": "request id",
+	"jsonrpc": "2.0",
+	"params": {
+		"token": "user token",
+    "requestorUid": 118904911,
+    "groupName": "TycoonCity",
+		"comment": "test"
+	}
+}
+```
