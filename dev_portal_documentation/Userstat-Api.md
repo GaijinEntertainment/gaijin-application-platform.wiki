@@ -1,6 +1,6 @@
 # Userstat API
 Userstat API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
-## Common params
+## Description of common action parameters
 ### Required for all methods
 - **appid** (*int*) - application id
 - **token** (*string*) - service or user token
@@ -9,8 +9,7 @@ Userstat API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 - **userid** (*int*) some methods (e.g. [ChangeStats](#changestats)) needs unique user id
 - **\_\_body\_\_** (*json object*) - object with request parameters for the unlocks/stats data
 
-Also some methods use the same parameters:
-
+Also some methods use the same parameters:  
 - **table** (*string*) - has the same meaning, described in the [unlocks doc](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format#unlocks-format). It can be considered as a time-namespace for calculating statistics: *global* - stats for all the time, *day* - stats for one day, etc. Currently, only the *global* table is available.
 - **index** (*int*) - table's index, for repeating tables (e.g. day table) sequence number.
 - **mode** (*string*) - has the same meaning, described in the [unlocks doc](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Dev-portal-unlocks-format#unlocks-format). Currently only the *default* mode is available.
