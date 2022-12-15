@@ -1,5 +1,6 @@
 # Contact API
 Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).  
+## Common params
 ### Required for all methods  
 - **token** (*string*) - user token  
 ### Required for specific methods  
