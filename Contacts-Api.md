@@ -1,17 +1,14 @@
 # Contact API
 Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).  
-## Common params
+## Description of common action parameters
 ### Required for all methods  
 - **token** (*string*) - user token  
 ### Required for specific methods  
-- **appid** (*int*) - application id  
-- **requestorUid** - 
-- **groupName** -
-- **comment** -
-- **apprUid** - 
-
-Also some methods use the same parameters:  
-
+- **appid** (*int*) - the application id, you can see this parametr in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
+- **apprUid** - the unique identifier of the user for sending a friendship request
+- **requestorUid** - the unique identifier of the user who sent the friendship request
+- **groupName** - the name of the game
+- **comment** - just a comment for some action
 
 ## Client methods  
 ### Login
@@ -28,6 +25,8 @@ Also some methods use the same parameters:
 ```
 <details>
 <summary><b>Response</b></summary>
+NOTE: The following fields are present in response, but not supported:
+- chardToken
 
 ```js
 {
