@@ -45,9 +45,9 @@ NOTE: The following fields are present in response, but not supported:
 </details>
 
 ## Get contact list
-Action return the contact list for the user. Contact list is the map with key like #TycoonCity#requestsToMe.  
+Action return the contact list for the user. Contact list is the map with key like #TycoonCity#requestsToMe  
 - *TycoonCity* - the first part in response key is the game name
-- *requestsToMe* - the second part in response key is the contact group.  
+- *requestsToMe* - the second part in response key is the contact group  
   The value of contact group may be as follows:
   -
 ```js
