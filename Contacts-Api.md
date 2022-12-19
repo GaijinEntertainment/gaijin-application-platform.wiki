@@ -32,8 +32,8 @@ NOTE: The following fields are present in response, but not supported:
 ```js
 {
   "chardToken": 212969517706894,
-  "user_id": 118904911,
-  "nick": "a_lobanov_adm",
+  "user_id": 16929100,
+  "nick": "test156",
   "login": {
     "first": 1670923278,
     "last": 1670926150
@@ -57,7 +57,7 @@ Action return the contact list for the user. Contact list is the map with key li
     - `InBlacklist' - the status of the user whose friend request was added to the black list
     - 'myBlacklist' - the status of the user who added to the black list
 
-For more information about changing the status of the contact, see [scheme](#contact-status-change-scheme)
+For more information about contact status and it's changing, see [scheme](#contact-status-change-scheme)
 
 ```js
 {
@@ -80,10 +80,24 @@ For more information about changing the status of the contact, see [scheme](#con
   "result": {
     "#TycoonCity#requestsToMe": [
       {
-        "uid": 118904911,
-        "nick": "a_lobanov_adm",
+        "uid": 118904222,
+        "nick": "test260",
         "time": {
-       "$date": 1671443640612
+       "$date": 1671443640722
+      }
+    ],
+    "#TycoonCity#approved": [
+      {
+        "uid": 16929170,
+        "nick": "test217",
+        "time": {
+       "$date": 1671443640315
+      },
+      {
+        "uid": 16929150,
+        "nick": "test199",
+        "time": {
+       "$date": 1671443640112
       }
     ]
   }
@@ -92,73 +106,83 @@ For more information about changing the status of the contact, see [scheme](#con
 
 </details>
 
+## Client methods to change the status of contact 
+All actions in this part return "OK" or error
+
 ### Friendship request
+User id for the friendship request specified in the *apprUser* parameter
 ```js
 {
   "method": "cln_request_for_contact",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token", //user who sends the friendship request
-    "apprUid": 77021043, //userid you want to add as a friend
-    "comment": "req_test", //just comment
+    "token": "user token",
+    "apprUid": 16929100,
+    "comment": "frendship test request",
     "groupName": "TycoonCity" 
   }
 }
 ```
 
-### Approve friendship request
-```js
-{
-  "method": "cln_approve_request_for_contact",
-  "id": "request id",
-  "jsonrpc": "2.0",
-  "params": {
-    "token": "user token", //user who approve the friendship
-    "requestorUid": 118904911, //user who sent the friendship request
-    "groupName": "TycoonCity"
-  }
-}
-```
-
-### Reject friendship request
-```js
-{
-  "method": "cln_reject_request_for_contact",
-  "id": "request id",
-  "jsonrpc": "2.0",
-  "params": {
-    "token": "user token" //user who reject the friendship",
-    "requestorUid": 118904911, //user who sent the friendship request
-    "groupName": "TycoonCity",
-    "comment": "" // just comment
-  }
-}
-```
-
 ### Cancel friendship request
+Cancel a friendship request to the user specified in the *apprUser* parameter
 ```js
 {
   "method": "cln_cancel_request_for_contact",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token", //user who sends the friendship request
-    "apprUid": 77021043, //user from the friendship request
+    "token": "user token",
+    "apprUid": 16929100,
     "groupName": "TycoonCity"
   }
 }
 ```
 
-### Delete from friedlist
+### Approve friendship request
+Approve a friendship request from the user specified in the *requestorUid* parameter
+```js
+{
+  "method": "cln_approve_request_for_contact",
+  "id": "request id",
+  "jsonrpc": "2.0",
+  "params": {
+    "token": "user token",
+    "requestorUid": 16929110,
+    "groupName": "TycoonCity"
+  }
+}
+```
+
+### Reject friendship request
+Reject a friendship request from the user specified in the *requestorUid* parameter
+```js
+{
+  "method": "cln_reject_request_for_contact",
+  "id": "request id",
+  "jsonrpc": "2.0",
+  "params": {
+    "token": "user token",
+    "requestorUid": 16929110,
+    "groupName": "TycoonCity",
+    "comment": "reject friendship test request"
+  }
+}
+```
+
+
+
+### Delete user from friend list
+Delete the user, specified in the *requestorUid* parameter, from friend list
 ```js
 {
   "method": "cln_break_approval_contact",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token", //user who delete the friend
-    "requestorUid": 118904911, //user to delete from the friendlist
+    "token": "user token",
+    "requestorUid": 16929110,
     "groupName": "TycoonCity",
     "comment": "break_test"
   }
@@ -166,6 +190,7 @@ For more information about changing the status of the contact, see [scheme](#con
 ```
 
 ### Add to black list
+Added the user, specified in the *requestorUid* parameter, to black list
 ```js
 {
   "method": "cln_blacklist_request_for_contact",
@@ -173,7 +198,7 @@ For more information about changing the status of the contact, see [scheme](#con
   "jsonrpc": "2.0",
   "params": {
     "token": "user token", 
-    "requestorUid": 118904911, //user to add to the blacklist
+    "requestorUid": 16929110,
     "groupName": "TycoonCity",
     "comment": "black_test"
   }
@@ -181,6 +206,7 @@ For more information about changing the status of the contact, see [scheme](#con
 ```
 
 ### Remove from black list
+Remove the user, specified in the *requestorUid* parameter, to black list
 ```js
 {
   "method": "cln_remove_from_blacklist_for_contact",
@@ -188,7 +214,7 @@ For more information about changing the status of the contact, see [scheme](#con
   "jsonrpc": "2.0",
   "params": {
     "token": "user token",
-    "requestorUid": 118904911,
+    "requestorUid": 16929110,
     "groupName": "TycoonCity",
     "comment": "test"
   }
