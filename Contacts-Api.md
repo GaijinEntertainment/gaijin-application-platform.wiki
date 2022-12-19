@@ -12,6 +12,7 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 
 ## Client methods  
 ### Login
+For work with contact, the user must log in to the contact server. Without this, the contacts API may not work propely.
 ```js
 {
   "method": "cln_cs_login",
@@ -44,7 +45,11 @@ NOTE: The following fields are present in response, but not supported:
 </details>
 
 ## Get contact list
-
+Action return the contact list for the user. Contact list is the map with key like #TycoonCity#requestsToMe.  
+- *TycoonCity* - the first part in response key is the game name
+- *requestsToMe* - the second part in response key is the contact group.  
+  The value of contact group may be as follows:
+  -
 ```js
 {
   "method": "cln_get_contact_lists_ext",
@@ -61,14 +66,18 @@ NOTE: The following fields are present in response, but not supported:
 
 ```js
 {
-  "chardToken": 212969517706894,
-  "user_id": 118904911,
-  "nick": "a_lobanov_adm",
-  "login": {
-    "first": 1670923278,
-    "last": 1670926150
-  },
-  "externalid": []
+  "jsonrpc": "2.0",
+  "id": "912eb0e0-853e-47d6-a519-49dcb4b7e604",
+  "result": {
+    "#TycoonCity#requestsToMe": [
+      {
+        "uid": 118904911,
+        "nick": "a_lobanov_adm",
+        "time": {
+       "$date": 1671443640612
+      }
+    ]
+  }
 }
 ```
 
