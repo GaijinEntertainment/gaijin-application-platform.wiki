@@ -57,7 +57,7 @@ Action return the contact list for the user. Contact list is the map with key li
     - `InBlacklist' - the status of the user whose friend request was added to the black list
     - 'myBlacklist' - the status of the user who added to the black list
 
-for more information see [scheme](#contact_status_change_scheme)
+for more information see [scheme](#contact-status-change-scheme)
 
 ```js
 {
@@ -195,4 +195,5 @@ for more information see [scheme](#contact_status_change_scheme)
 }
 ```
 
-##Contact status change scheme
+
+## Contact status change scheme
