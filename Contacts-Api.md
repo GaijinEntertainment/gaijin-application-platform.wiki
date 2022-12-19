@@ -45,11 +45,20 @@ NOTE: The following fields are present in response, but not supported:
 </details>
 
 ## Get contact list
-Action return the contact list for the user. Contact list is the map with key like #TycoonCity#requestsToMe  
-- TycoonCity - the first part in response key is the game name
-- requestsToMe - the second part in response key is the contact group  
-  The value of contact group may be as follows:
-  -
+Action return the contact list for the user. Contact list is the map with key like `#TycoonCity#requestsToMe`  
+  - `#TycoonCity` - the first part in response key is the game name
+  - `#requestsToMe` - the second part in response key is the contact status
+    The value of contact status may be as follows:
+    - `#requestsToMe` - the status of the user who received the friend request
+    - `#myRequests` - the status of the user who send the friend request
+    - `#approved` - status means users are friends
+    - `#rejectedByMe` - the status of the user who rejected the friend request
+    - `#myRejectedRequests` - the status of the user whose friend request was rejected
+    - `InBlacklist' - the status of the user whose friend request was added to the black list
+    - 'myBlacklist' - the status of the user who added to the black list
+
+for more information see [scheme](#contact_status_change_scheme)
+
 ```js
 {
   "method": "cln_get_contact_lists_ext",
@@ -185,3 +194,5 @@ Action return the contact list for the user. Contact list is the map with key li
   }
 }
 ```
+
+##Contact status change scheme
