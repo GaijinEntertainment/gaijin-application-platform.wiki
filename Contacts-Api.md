@@ -227,63 +227,63 @@ Remove the user, specified in the *requestorUid* parameter, from blacklist
 **User 1 sends a friend request. User 2 approves friendship**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|-|-|
+|**status**|`-`|`-`|
 user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
-user 2 -> [Approve request](#approve-friendship-request)|response: OK
-|status|`#approved`|`#approved`|
+|**status**|`#myRequests`|`#requestsToMe`|
+user 2 -> [Approve request](#approve-friend-request)|response: OK
+|**status**|`#approved`|`#approved`|
 
 **User 1 sends a friend request. User 2 rejects it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|-|-|
+|status|`-`|`-`|
 user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
+|**status**|`#myRequests`|`#requestsToMe`|
 user 2 -> [Reject request](#reject-friend-request)|response: OK
-|status|`#myRejectedRequests`|`#rejectedByMe`|
+|**status**|`#myRejectedRequests`|`#rejectedByMe`|
 
 **User 1 resubmits friend request after being rejected**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|`#myRejectedRequests`|`#rejectedByMe`|
+|**status**|`#myRejectedRequests`|`#rejectedByMe`|
 user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
+|**status**|`#myRequests`|`#requestsToMe`|
 
 **User 2 approves friendship after rejection**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|`#myRejectedRequests`|`#rejectedByMe`|
-user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
+|**status**|`#myRejectedRequests`|`#rejectedByMe`|
+user 2 -> [Approve request](#approve-friend-request)|response: OK
+|**status**|`#myRequests`|`#requestsToMe`|
 
 **User 1 sends a friend request and than cancels it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|-|-|
+|**status**|`-`|`-`|
 user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
+|**status**|`#myRequests`|`#requestsToMe`|
 user 1 -> [Cancel request](#cancel-friend-request)|response: OK
-|status|-|-|
+|**status**|`-`|`-`|
 
 **User 1 sends a friend request. User 2 adds it to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|-|-|
+|**status**|`-`|`-`|
 user 1 -> [Friend request](#friend-request)|response: OK
-|status|`#myRequests`|`#requestsToMe`|
+|**status**|`#myRequests`|`#requestsToMe`|
 user 2 -> [Add to blacklist](#add-to-blacklist)|response: OK
-|status|#InBlacklist|#myBlacklist|
+|**status**|`#InBlacklist`|`#myBlacklist`|
 
 **User 1 resubmits friend request after being added to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|#InBlacklist|#myBlacklist|
+|**status**|#InBlacklist|#myBlacklist|
 user 1 -> [Friend request](#friend-request)|error: BLACKLISTED
-|status|#InBlacklist|#myBlacklist|
+|**status**|`#InBlacklist`|`#myBlacklist`|
 
 **User 2 removes user 1 from blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|status|#InBlacklist|#myBlacklist|
+|**status**|`#InBlacklist`|`#myBlacklist`|
 user 2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
-|status|-|-|
+|**status**|`-`|`-`|
