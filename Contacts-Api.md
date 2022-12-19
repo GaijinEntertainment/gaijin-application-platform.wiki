@@ -222,7 +222,7 @@ Remove the user, specified in the *requestorUid* parameter, to black list
 - `#approved` - status means users are friends
 - `#rejectedByMe` - the status of the user who rejected the friend request
 - `#myRejectedRequests` - the status of the user whose friend request was rejected
-- `#InBlacklist' - the status of the user whose friend request was added to the black list
-- '#myBlacklist' - the status of the user who added to the black list
+- `#InBlacklist` - the status of the user whose friend request was added to the black list
+- `#myBlacklist` - the status of the user who added to the black list
 
 ### Status change scheme
