@@ -1,4 +1,3 @@
-# Leaderboard API
 Leaderboard API uses [json-rpc protocol](https://www.jsonrpc.org/specification). Leaderboard in another words is a rating list.
 ## Client methods
 ### **cln_get_leaderboard**
