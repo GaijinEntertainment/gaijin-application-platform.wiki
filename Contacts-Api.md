@@ -47,9 +47,7 @@ NOTE: The following fields are present in response, but not supported:
 ## Get contact list
 Action return the contact list for the user. Contact list is the map with key like `#TycoonCity#requestsToMe`  
   - `#TycoonCity` - the first part of the key is the game name
-  - `#requestsToMe` - the second part of the key is the contact status
-
-For more information about contact status and it's changing, see [scheme](#contact-status-change-scheme)
+  - `#requestsToMe` - the second part of the key is the [contact status](#contact-status) 
 
 ```js
 {
@@ -100,6 +98,35 @@ For more information about contact status and it's changing, see [scheme](#conta
 
 ## Client methods to change the status of contact 
 All actions in this part return "OK" or error
+
+<details>
+<summary><b>"OK" Response</b></summary>
+
+```js
+{
+  "id": "request id",
+  "jsonrpc": "2.0",
+  "result": "OK"
+}
+```
+
+</details>
+
+<details>
+<summary><b>Example of response with error</b></summary>
+
+```js
+{
+  "error": {
+    "code": -32603,
+    "message": "BLACKLISTED"
+  },
+  "id": "request id",
+  "jsonrpc": "2.0"
+}
+```
+
+</details>
 
 ### Friend request
 User id for the friend request specified in the *apprUser* parameter
@@ -220,7 +247,7 @@ Remove the user, specified in the *requestorUid* parameter, from blacklist
 - `#approved` - status means users are friends
 - `#rejectedByMe` - the status of the user who rejected the friend request
 - `#myRejectedRequests` - the status of the user whose friend request was rejected
-- `#InBlacklist` - the status of the user whose friend request was added to the blacklist
+- `#meInBlacklist` - the status of the user whose friend request was added to the blacklist
 - `#myBlacklist` - the status of the user who added to the blacklist
 
 ### Status change scheme
@@ -272,18 +299,18 @@ user 1 -> [Cancel request](#cancel-friend-request)|response: OK
 user 1 -> [Friend request](#friend-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
 user 2 -> [Add to blacklist](#add-to-blacklist)|response: OK
-|**status**|`#InBlacklist`|`#myBlacklist`|
+|**status**|`#meInBlacklist`|`#myBlacklist`|
 
 **User 1 resubmits friend request after being added to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|#InBlacklist|#myBlacklist|
+|**status**|#meInBlacklist|#myBlacklist|
 user 1 -> [Friend request](#friend-request)|error: BLACKLISTED
-|**status**|`#InBlacklist`|`#myBlacklist`|
+|**status**|`#meInBlacklist`|`#myBlacklist`|
 
 **User 2 removes user 1 from blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|`#InBlacklist`|`#myBlacklist`|
+|**status**|`#meInBlacklist`|`#myBlacklist`|
 user 2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
 |**status**|`-`|`-`|
