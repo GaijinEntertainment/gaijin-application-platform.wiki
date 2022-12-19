@@ -304,7 +304,7 @@ user 2 -> [Add to blacklist](#add-to-blacklist)|response: OK
 **User 1 resubmits friend request after being added to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|#meInBlacklist|#myBlacklist|
+|**status**|`#meInBlacklist`|`#myBlacklist`|
 user 1 -> [Friend request](#friend-request)|error: BLACKLISTED
 |**status**|`#meInBlacklist`|`#myBlacklist`|
 
