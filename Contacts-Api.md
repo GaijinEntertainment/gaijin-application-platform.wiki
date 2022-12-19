@@ -5,10 +5,10 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 - **token** (*string*) - user token  
 ### Required for specific methods  
 - **appid** (*int*) - the application id, you can see this parametr in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
-- **apprUid** - the unique identifier of the user for sending a friendship request
-- **requestorUid** - the unique identifier of the user who sent the friendship request
-- **groupName** - the name of the game
-- **comment** - just a comment for some action
+- **apprUid** (*int*) - the unique identifier of the user for sending a friendship request
+- **requestorUid** (*int*) - the unique identifier of the user who sent the friendship request
+- **groupName** (*string*) - the name of the game
+- **comment** (*string*) - just a comment for some action
 
 ## Client methods  
 ### Login
