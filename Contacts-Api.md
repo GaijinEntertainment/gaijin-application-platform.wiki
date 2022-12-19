@@ -179,8 +179,8 @@ Delete the user, specified in the *requestorUid* parameter, from friends list
 }
 ```
 
-### Add to black list
-Added the user, specified in the *requestorUid* parameter, into a black list
+### Add to blacklist
+Added the user, specified in the *requestorUid* parameter, to the blacklist
 ```js
 {
   "method": "cln_blacklist_request_for_contact",
@@ -195,8 +195,8 @@ Added the user, specified in the *requestorUid* parameter, into a black list
 }
 ```
 
-### Remove from black list
-Remove the user, specified in the *requestorUid* parameter, into a black list
+### Remove from blacklist
+Remove the user, specified in the *requestorUid* parameter, from blacklist
 ```js
 {
   "method": "cln_remove_from_blacklist_for_contact",
@@ -220,48 +220,70 @@ Remove the user, specified in the *requestorUid* parameter, into a black list
 - `#approved` - status means users are friends
 - `#rejectedByMe` - the status of the user who rejected the friend request
 - `#myRejectedRequests` - the status of the user whose friend request was rejected
-- `#InBlacklist` - the status of the user whose friend request was added to the black list
-- `#myBlacklist` - the status of the user who added to the black list
+- `#InBlacklist` - the status of the user whose friend request was added to the blacklist
+- `#myBlacklist` - the status of the user who added to the blacklist
 
 ### Status change scheme
-User 1 sends a friend request. User 2 approves friendship
+**User 1 sends a friend request. User 2 approves friendship**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|-|-|
-user 1 -> [Friend request](#friend-request)
+user 1 -> [Friend request](#friend-request)|response: OK
 |status|`#myRequests`|`#requestsToMe`|
-user 2 -> [Approve request](#approve-friendship-request)
+user 2 -> [Approve request](#approve-friendship-request)|response: OK
 |status|`#approved`|`#approved`|
 
-User 1 sends a friend request. User 2 rejects it
+**User 1 sends a friend request. User 2 rejects it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|-|-|
-user 1 -> [Friend request](#friend-request)
+user 1 -> [Friend request](#friend-request)|response: OK
 |status|`#myRequests`|`#requestsToMe`|
-user 2 -> [Reject request](#reject-friend-request)
+user 2 -> [Reject request](#reject-friend-request)|response: OK
 |status|`#myRejectedRequests`|`#rejectedByMe`|
 
-User 1 resubmits friend request after being rejected
+**User 1 resubmits friend request after being rejected**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|`#myRejectedRequests`|`#rejectedByMe`|
-user 1 -> [Friend request](#friend-request)
+user 1 -> [Friend request](#friend-request)|response: OK
 |status|`#myRequests`|`#requestsToMe`|
 
-User 2 approves friendship after rejection
+**User 2 approves friendship after rejection**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|`#myRejectedRequests`|`#rejectedByMe`|
-user 1 -> [Friend request](#friend-request)
+user 1 -> [Friend request](#friend-request)|response: OK
 |status|`#myRequests`|`#requestsToMe`|
 
-User 1 sends a friend request and than cancels it
+**User 1 sends a friend request and than cancels it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|-|-|
-user 1 -> [Friend request](#friend-request)
+user 1 -> [Friend request](#friend-request)|response: OK
 |status|`#myRequests`|`#requestsToMe`|
-user 1 -> [Cancel request](#cancel-friend-request)
+user 1 -> [Cancel request](#cancel-friend-request)|response: OK
 |status|-|-|
 
+**User 1 sends a friend request. User 2 adds it to the blacklist**
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|-|-|
+user 1 -> [Friend request](#friend-request)|response: OK
+|status|`#myRequests`|`#requestsToMe`|
+user 2 -> [Add to blacklist](#add-to-blacklist)|response: OK
+|status|#InBlacklist|#myBlacklist|
+
+**User 1 resubmits friend request after being added to the blacklist**
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|#InBlacklist|#myBlacklist|
+user 1 -> [Friend request](#friend-request)|error: BLACKLISTED
+|status|#InBlacklist|#myBlacklist|
+
+**User 2 removes user 1 from blacklist**
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|#InBlacklist|#myBlacklist|
+user 2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
+|status|-|-|
