@@ -101,8 +101,8 @@ For more information about contact status and it's changing, see [scheme](#conta
 ## Client methods to change the status of contact 
 All actions in this part return "OK" or error
 
-### Friendship request
-User id for the friendship request specified in the *apprUser* parameter
+### Friend request
+User id for the friend request specified in the *apprUser* parameter
 ```js
 {
   "method": "cln_request_for_contact",
@@ -117,8 +117,8 @@ User id for the friendship request specified in the *apprUser* parameter
 }
 ```
 
-### Cancel friendship request
-Cancel a friendship request to the user specified in the *apprUser* parameter
+### Cancel friend request
+Cancel a friend request to the user specified in the *apprUser* parameter
 ```js
 {
   "method": "cln_cancel_request_for_contact",
@@ -132,8 +132,8 @@ Cancel a friendship request to the user specified in the *apprUser* parameter
 }
 ```
 
-### Approve friendship request
-Approve a friendship request from the user specified in the *requestorUid* parameter
+### Approve friend request
+Approve a friend request from the user specified in the *requestorUid* parameter
 ```js
 {
   "method": "cln_approve_request_for_contact",
@@ -147,8 +147,8 @@ Approve a friendship request from the user specified in the *requestorUid* param
 }
 ```
 
-### Reject friendship request
-Reject a friendship request from the user specified in the *requestorUid* parameter
+### Reject friend request
+Reject a friend request from the user specified in the *requestorUid* parameter
 ```js
 {
   "method": "cln_reject_request_for_contact",
@@ -163,10 +163,8 @@ Reject a friendship request from the user specified in the *requestorUid* parame
 }
 ```
 
-
-
 ### Delete user from friend list
-Delete the user, specified in the *requestorUid* parameter, from friend list
+Delete the user, specified in the *requestorUid* parameter, from friends list
 ```js
 {
   "method": "cln_break_approval_contact",
@@ -182,7 +180,7 @@ Delete the user, specified in the *requestorUid* parameter, from friend list
 ```
 
 ### Add to black list
-Added the user, specified in the *requestorUid* parameter, to black list
+Added the user, specified in the *requestorUid* parameter, into a black list
 ```js
 {
   "method": "cln_blacklist_request_for_contact",
@@ -198,7 +196,7 @@ Added the user, specified in the *requestorUid* parameter, to black list
 ```
 
 ### Remove from black list
-Remove the user, specified in the *requestorUid* parameter, to black list
+Remove the user, specified in the *requestorUid* parameter, into a black list
 ```js
 {
   "method": "cln_remove_from_blacklist_for_contact",
@@ -226,3 +224,44 @@ Remove the user, specified in the *requestorUid* parameter, to black list
 - `#myBlacklist` - the status of the user who added to the black list
 
 ### Status change scheme
+User 1 sends a friend request. User 2 approves friendship
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|-|-|
+user 1 -> [Friend request](#friend-request)
+|status|`#myRequests`|`#requestsToMe`|
+user 2 -> [Approve request](#approve-friendship-request)
+|status|`#approved`|`#approved`|
+
+User 1 sends a friend request. User 2 rejects it
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|-|-|
+user 1 -> [Friend request](#friend-request)
+|status|`#myRequests`|`#requestsToMe`|
+user 2 -> [Reject request](#reject-friend-request)
+|status|`#myRejectedRequests`|`#rejectedByMe`|
+
+User 1 resubmits friend request after being rejected
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|`#myRejectedRequests`|`#rejectedByMe`|
+user 1 -> [Friend request](#friend-request)
+|status|`#myRequests`|`#requestsToMe`|
+
+User 2 approves friendship after rejection
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|`#myRejectedRequests`|`#rejectedByMe`|
+user 1 -> [Friend request](#friend-request)
+|status|`#myRequests`|`#requestsToMe`|
+
+User 1 sends a friend request and than cancels it
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|status|-|-|
+user 1 -> [Friend request](#friend-request)
+|status|`#myRequests`|`#requestsToMe`|
+user 1 -> [Cancel request](#cancel-friend-request)
+|status|-|-|
+
