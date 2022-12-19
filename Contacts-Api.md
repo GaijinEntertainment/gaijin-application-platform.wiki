@@ -48,14 +48,6 @@ NOTE: The following fields are present in response, but not supported:
 Action return the contact list for the user. Contact list is the map with key like `#TycoonCity#requestsToMe`  
   - `#TycoonCity` - the first part of the key is the game name
   - `#requestsToMe` - the second part of the key is the contact status
-    Possible contact status values:
-    - `#requestsToMe` - the status of the user who received the friend request
-    - `#myRequests` - the status of the user who send the friend request
-    - `#approved` - status means users are friends
-    - `#rejectedByMe` - the status of the user who rejected the friend request
-    - `#myRejectedRequests` - the status of the user whose friend request was rejected
-    - `InBlacklist' - the status of the user whose friend request was added to the black list
-    - 'myBlacklist' - the status of the user who added to the black list
 
 For more information about contact status and it's changing, see [scheme](#contact-status-change-scheme)
 
@@ -222,4 +214,15 @@ Remove the user, specified in the *requestorUid* parameter, to black list
 ```
 
 
-## Contact status change scheme
+## Contact status
+
+### Possible contact status values:
+- `#requestsToMe` - the status of the user who received the friend request
+- `#myRequests` - the status of the user who send the friend request
+- `#approved` - status means users are friends
+- `#rejectedByMe` - the status of the user who rejected the friend request
+- `#myRejectedRequests` - the status of the user whose friend request was rejected
+- `#InBlacklist' - the status of the user whose friend request was added to the black list
+- '#myBlacklist' - the status of the user who added to the black list
+
+### Status change scheme
