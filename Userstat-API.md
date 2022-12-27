@@ -436,7 +436,7 @@ The token parameter is user jwt token. External userid not allowed, action can c
   }
 } 
 ```
-$mode, $tables (array of strings) - parameters defining for which mode and table we want to change stats, works like in [ChangeStats method](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api/_edit#changestats).  
+**$mode**, **$tables** (array of strings) - parameters defining for which mode and table we want to change stats, works like in [ChangeStats method](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/wiki/Userstat-Api/#changestats).  
 $filter - parameter defining response filter. This is an aggregation of filter from GetStats and GetUnlocks methods, so the filter can contains next fields:
   * tables (*array of string*) - statistics tables which will be added to response
   * modes (*array of string*) - statistics modes which will be added to response
