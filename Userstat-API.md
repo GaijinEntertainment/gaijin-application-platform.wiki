@@ -38,7 +38,8 @@ Method for changing user statistics. The **token** parameter have to belong user
 }
 ```
 Stats data placed in the **\_\_body\_\_** object.
-- **$mode, $tables** (*array of strings*) - parameters defining for which mode and table we want to change stats.
+- **$tables** (*array of strings*) - parameters defining which table we want to change stats. This is optional parameter, if undefined stats will be changed for all tables.
+- **$mode** (*array of strings*) - parameters defining which modes we want to change stats. 
 The next key/value pairs means stat_name/increment_value. In case of "kill"-stat there is an explicit form of increment argument. So "exp" stat will be increment by 1 and "kills" by 10.
 
 Another way to change stats is to use **"$set"**. In this case the value is assigned to the stat:
