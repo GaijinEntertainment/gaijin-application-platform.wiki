@@ -272,7 +272,7 @@ We add the users who will prepare and deploy builds and assign necessary roles t
 To work with the GDN servers, you need the following programs:
 * `yupgen.exe` - preparing a build for upload to GDN
 * `yupload.exe` -  uploading a build to GDN
-* `gaijin_updater.exe` - downloading a version from GDN to a local computer
+* `gaijin_updater64.exe` - downloading a version from GDN to a local computer
 
 Download tools from the releases page: [GaijinApplicationPlatform/releases](https://github.com/GaijinEntertainment/GaijinApplicationPlatform/releases) 
 
@@ -310,6 +310,6 @@ Let us suppose that you want to download the build currently marked with the `ni
 
 ```
 mkdir last_nightly_build
-gaijin_updater.exe -p mind_game -t nightly -f last_nightly_build --yupmaster gdn.gaijin.net --clear --verbose --norun --noupdate
+gaijin_updater64.exe -p mind_game -t nightly -f last_nightly_build --yupmaster gdn.gaijin.net --clear --verbose --norun --noupdate
 ```
 
