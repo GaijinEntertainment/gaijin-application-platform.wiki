@@ -2,7 +2,6 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 ## Description of common action parameters
 ### Required for all methods  
 - **token** (*string*) - user token  
-### Required for specific methods  
 - **appid** (*int*) - the application id, you can see this parameter in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
 
 ## Client methods  
@@ -41,9 +40,9 @@ NOTE: The following fields are present in response, but not supported:
 
 ## Get contact list
 Action return the contact list for the user.
-Specific action parameters:
+Action specific parameters:
 - **groups** (*string list*) - works like filter, response contains only groups that are contained in the *groups* parameter. If the *groups* parameter is not defined, the response contains all groups allowed for the game.
-- **statuses** (*string list*) - works like filter, response contains only statuses that are contained in the *statuses* parameter. If the _*statuses* parameter is not defined, the response contains all types. See more about [contact status](#contact-status)
+- **status** (*string list*) - works like filter, response contains only statuses that are contained in the *statuses* parameter. If the _*statuses* parameter is not defined, the response contains all types. See more about [contact status](#contact-status)
 ```js
 {
   "method": "GetContacts",
@@ -262,13 +261,13 @@ Remove the user, specified in the *uid* parameter, from blacklist.
 ## Contact status
 
 ### Possible contact type values:
-- `#requestsToMe` - the status of the user who received the friend request
-- `#myRequests` - the status of the user who send the friend request
-- `#approved` - status means users are friends
-- `#rejectedByMe` - the status of the user who rejected the friend request
-- `#myRejectedRequests` - the status of the user whose friend request was rejected
-- `#meInBlacklist` - the status of the user whose friend request was added to the blacklist
-- `#myBlacklist` - the status of the user who added to the blacklist
+- `requestsToMe` - the status of the user who received the friend request
+- `myRequests` - the status of the user who send the friend request
+- `approved` - status means users are friends
+- `rejectedByMe` - the status of the user who rejected the friend request
+- `myRejectedRequests` - the status of the user whose friend request was rejected
+- `meInBlacklist` - the status of the user whose friend request was added to the blacklist
+- `myBlacklist` - the status of the user who added to the blacklist
 
 ### Status change scheme
 **user1 sends a friendship request. user2 approves friendship**
@@ -285,30 +284,30 @@ user2 -> [Approve request](#approve-friendship-request)|response: OK
 |:---|:---:|:---:|
 |status|`-`|`-`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 user2 -> [Reject request](#reject-friendship-request)|response: OK
-|**status**|`#myRejectedRequests`|`#rejectedByMe`|
+|**status**|`myRejectedRequests`|`rejectedByMe`|
 
 **user1 resubmits friendship request after being rejected**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|`#myRejectedRequests`|`#rejectedByMe`|
+|**status**|`myRejectedRequests`|`rejectedByMe`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 
 **user2 approves friendship after rejection**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|`#myRejectedRequests`|`#rejectedByMe`|
+|**status**|`myRejectedRequests`|`rejectedByMe`|
 user2 -> [Approve request](#approve-friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 
 **user1 sends a friendship request and than cancels it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 user1 -> [Cancel request](#cancel-friendship-request)|response: OK
 |**status**|`-`|`-`|
 
@@ -317,20 +316,20 @@ user1 -> [Cancel request](#cancel-friendship-request)|response: OK
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 user2 -> [Add to blacklist](#add-to-blacklist)|response: OK
-|**status**|`#meInBlacklist`|`#myBlacklist`|
+|**status**|`meInBlacklist`|`myBlacklist`|
 
 **user1 resubmits friendship request after being added to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|`#meInBlacklist`|`#myBlacklist`|
+|**status**|`meInBlacklist`|`myBlacklist`|
 user1 -> [Friendship request](#friendship-request)|error: BLACKLISTED
-|**status**|`#meInBlacklist`|`#myBlacklist`|
+|**status**|`meInBlacklist`|`myBlacklist`|
 
 **user2 removes user1 from blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
-|**status**|`#meInBlacklist`|`#myBlacklist`|
+|**status**|`meInBlacklist`|`myBlacklist`|
 user2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
 |**status**|`-`|`-`|
