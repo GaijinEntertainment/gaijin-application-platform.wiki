@@ -42,7 +42,7 @@ NOTE: The following fields are present in response, but not supported:
 Action return the contact list for the user.
 Action specific parameters:
 - **groups** (*string list*) - works like filter, response contains only groups that are contained in the *groups* parameter. If the *groups* parameter is not defined, the response contains all groups allowed for the game.
-- **status** (*string list*) - works like filter, response contains only statuses that are contained in the *statuses* parameter. If the _*statuses* parameter is not defined, the response contains all types. See more about [contact status](#contact-status)
+- **status** (*string list*) - works like filter, response contains only status that are contained in the *status* parameter. If the _*status* parameter is not defined, the response contains all types. See more about [contact status](#contact-status)
 ```js
 {
   "method": "GetContacts",
@@ -51,7 +51,7 @@ Action specific parameters:
   "params": {
     "appid": 1197,
     "groups": ["Dungeon"],
-    "statuses": ["requestsToMe"],
+    "status": ["requestsToMe"],
     "token": "user token"
   }
 }
@@ -275,9 +275,9 @@ Remove the user, specified in the *uid* parameter, from blacklist.
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
+|**status**|`myRequests`|`requestsToMe`|
 user2 -> [Approve request](#approve-friendship-request)|response: OK
-|**status**|`#approved`|`#approved`|
+|**status**|`approved`|`approved`|
 
 **user1 sends a friendship request. user2 rejects it**
 |                                                 |                   user 1                   |                   user2                   |
