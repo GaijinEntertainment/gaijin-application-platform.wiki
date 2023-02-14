@@ -42,8 +42,8 @@ NOTE: The following fields are present in response, but not supported:
 ## Get contact list
 Action return the contact list for the user.
 Specific action parameters:
-- **groups** (*int*) - works like filter, response contains only groups that are contained in the _groups_ parameter. If the _groups_ parameter is not defined, the response contains all groups allowed for the game.
-- **statuses** (*int*) - works like filter, response contains only statuses that are contained in the _statuses_ parameter. If the _statuses_ parameter is not defined, the response contains all types. See [contact status description](#contact-status)
+- **groups** (*string list*) - works like filter, response contains only groups that are contained in the *groups* parameter. If the *groups* parameter is not defined, the response contains all groups allowed for the game.
+- **statuses** (*string list*) - works like filter, response contains only statuses that are contained in the *statuses* parameter. If the _*statuses* parameter is not defined, the response contains all types. See more about [contact status](#contact-status)
 ```js
 {
   "method": "GetContacts",
@@ -134,12 +134,13 @@ All actions in this part return "OK" or error
 
 </details>
 
-In the examples below all actions are sent by two users:  
+
+In examples below all actions are sent by two users:  
  - **user1** with uid: 11111111 sent friendship request.  
  - **user2** with uid: 22222222 who approves or rejects friendship request.  
 
-### Friend request 
-User id for the friend request specified in the *uid* parameter.  
+### Friendship request 
+User id for the friendship request specified in the *uid* parameter.  
 **user1** send friendship request:  
 ```js
 {
@@ -155,8 +156,8 @@ User id for the friend request specified in the *uid* parameter.
 }
 ```
 
-### Cancel friendsip request
-Cancel a friendsip request to the user specified in the *uid* parameter.
+### Cancel friendship request
+Cancel a friendsip request to the user specified in the *uid* parameter.  
 **user1** cancel friendship request:  
 ```js
 {
@@ -172,8 +173,8 @@ Cancel a friendsip request to the user specified in the *uid* parameter.
 }
 ```
 
-### Approve friend request
-Approve a friend request from the user specified in the *uid* parameter
+### Approve friendship request
+Approve a friendship request from the user specified in the *uid* parameter.  
 **user2** approve friendship request from user1:  
 ```js
 {
@@ -206,8 +207,8 @@ Reject a friendship request from the user specified in the *uid* parameter.
 }
 ```
 
-### Delete user from friend list
-Delete the user, specified in the *uid* parameter, from friends list
+### Delete from friend list
+Delete the user, specified in the *uid* parameter, from friends list.  
 **user1** delete user2 from friend list:
 ```js
 {
@@ -224,7 +225,7 @@ Delete the user, specified in the *uid* parameter, from friends list
 ```
 
 ### Add to blacklist
-Added the user, specified in the *uid* parameter, to the blacklist
+Added the user, specified in the *uid* parameter, to the blacklist.  
 **user1** add user2 to the blacklist:
 ```js
 {
@@ -241,7 +242,7 @@ Added the user, specified in the *uid* parameter, to the blacklist
 ```
 
 ### Remove from blacklist
-Remove the user, specified in the *uid* parameter, from blacklist
+Remove the user, specified in the *uid* parameter, from blacklist.  
 **user1** remove user2 from blacklist:
 ```js
 {
@@ -270,66 +271,66 @@ Remove the user, specified in the *uid* parameter, from blacklist
 - `#myBlacklist` - the status of the user who added to the blacklist
 
 ### Status change scheme
-**User 1 sends a friend request. User 2 approves friendship**
+**user1 sends a friendship request. user2 approves friendship**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
-user 1 -> [Friend request](#friend-request)|response: OK
+user1 -> [Friendship request](#friendship-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
-user 2 -> [Approve request](#approve-friend-request)|response: OK
+user2 -> [Approve request](#approve-friendship-request)|response: OK
 |**status**|`#approved`|`#approved`|
 
-**User 1 sends a friend request. User 2 rejects it**
+**user1 sends a friendship request. user2 rejects it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |status|`-`|`-`|
-user 1 -> [Friend request](#friend-request)|response: OK
+user1 -> [Friendship request](#friendship-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
-user 2 -> [Reject request](#reject-friend-request)|response: OK
+user2 -> [Reject request](#reject-friendship-request)|response: OK
 |**status**|`#myRejectedRequests`|`#rejectedByMe`|
 
-**User 1 resubmits friend request after being rejected**
-|                                                 |                   user 1                   |                   user2                   |
-|:---|:---:|:---:|
-|**status**|`#myRejectedRequests`|`#rejectedByMe`|
-user 1 -> [Friend request](#friend-request)|response: OK
-|**status**|`#myRequests`|`#requestsToMe`|
-
-**User 2 approves friendship after rejection**
+**user1 resubmits friendship request after being rejected**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`#myRejectedRequests`|`#rejectedByMe`|
-user 2 -> [Approve request](#approve-friend-request)|response: OK
+user1 -> [Friendship request](#friendship-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
 
-**User 1 sends a friend request and than cancels it**
+**user2 approves friendship after rejection**
+|                                                 |                   user 1                   |                   user2                   |
+|:---|:---:|:---:|
+|**status**|`#myRejectedRequests`|`#rejectedByMe`|
+user2 -> [Approve request](#approve-friendship-request)|response: OK
+|**status**|`#myRequests`|`#requestsToMe`|
+
+**user1 sends a friendship request and than cancels it**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
-user 1 -> [Friend request](#friend-request)|response: OK
+user1 -> [Friendship request](#friendship-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
-user 1 -> [Cancel request](#cancel-friend-request)|response: OK
+user1 -> [Cancel request](#cancel-friendship-request)|response: OK
 |**status**|`-`|`-`|
 
-**User 1 sends a friend request. User 2 adds it to the blacklist**
+**user1 sends a friendship request. user2 adds it to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`-`|`-`|
-user 1 -> [Friend request](#friend-request)|response: OK
+user1 -> [Friendship request](#friendship-request)|response: OK
 |**status**|`#myRequests`|`#requestsToMe`|
-user 2 -> [Add to blacklist](#add-to-blacklist)|response: OK
+user2 -> [Add to blacklist](#add-to-blacklist)|response: OK
 |**status**|`#meInBlacklist`|`#myBlacklist`|
 
-**User 1 resubmits friend request after being added to the blacklist**
+**user1 resubmits friendship request after being added to the blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`#meInBlacklist`|`#myBlacklist`|
-user 1 -> [Friend request](#friend-request)|error: BLACKLISTED
+user1 -> [Friendship request](#friendship-request)|error: BLACKLISTED
 |**status**|`#meInBlacklist`|`#myBlacklist`|
 
-**User 2 removes user 1 from blacklist**
+**user2 removes user1 from blacklist**
 |                                                 |                   user 1                   |                   user2                   |
 |:---|:---:|:---:|
 |**status**|`#meInBlacklist`|`#myBlacklist`|
-user 2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
+user2 -> [Remove from blacklist](#remove-from-blacklist)|response: OK
 |**status**|`-`|`-`|
