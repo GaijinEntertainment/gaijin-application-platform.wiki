@@ -3,11 +3,11 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 ### Required for all methods  
 - **token** (*string*) - user token  
 ### Required for specific methods  
-- **appid** (*int*) - the application id, you can see this parametr in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
+- **appid** (*int*) - the application id, you can see this parameter in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
 
 ## Client methods  
 ### Login
-For work with contact, the user must log in to the contact server. Without this, the contacts API may not work propely.
+For work with contact, the user must log in to the contact server. Without this, the contacts API may not work properly.
 ```js
 {
   "method": "cln_cs_login",
@@ -43,7 +43,7 @@ NOTE: The following fields are present in response, but not supported:
 Action return the contact list for the user.
 Specific action parameters:
 - **groups** (*int*) - works like filter, response contains only groups that are contained in the _groups_ parameter. If the _groups_ parameter is not defined, the response contains all groups allowed for the game.
-- **statuses** (*int*) - works like filter, response contains only statuses that are contained in the _statuses_ parameter. If the _statuses_ parameter is not defined, the response contains all types. See [status description]
+- **statuses** (*int*) - works like filter, response contains only statuses that are contained in the _statuses_ parameter. If the _statuses_ parameter is not defined, the response contains all types. See [contact status description](#contact-status)
 ```js
 {
   "method": "GetContacts",
