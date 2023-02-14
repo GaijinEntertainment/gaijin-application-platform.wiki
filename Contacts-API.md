@@ -20,7 +20,7 @@ For work with contact, the user must log in to the contact server. Without this,
 ```
 <details>
 <summary><b>Response</b></summary>
-NOTE: The following fields are present in response, but not supported:
+NOTE: The following fields are present in response, but deprecated:
 - chardToken
 
 ```js
@@ -293,13 +293,6 @@ user2 -> [Reject request](#reject-friendship-request)|response: OK
 |:---|:---:|:---:|
 |**status**|`myRejectedRequests`|`rejectedByMe`|
 user1 -> [Friendship request](#friendship-request)|response: OK
-|**status**|`myRequests`|`requestsToMe`|
-
-**user2 approves friendship after rejection**
-|                                                 |                   user 1                   |                   user2                   |
-|:---|:---:|:---:|
-|**status**|`myRejectedRequests`|`rejectedByMe`|
-user2 -> [Approve request](#approve-friendship-request)|response: OK
 |**status**|`myRequests`|`requestsToMe`|
 
 **user1 sends a friendship request and than cancels it**
