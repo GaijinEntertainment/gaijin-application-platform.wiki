@@ -70,25 +70,19 @@ Action specific parameters:
         {
           "uid": 11111111,
           "nick": "user1",
-          "time": {
-            "$date": 1671443640722
-          }
+          "time": 1671443640
         }
       ],
       "approved": [  //status
         {
           "uid": 33333333,
           "nick": "user3",
-          "time": {
-            "$date": 1671443640315
-          }
+          "time": 1671443640
         },
         {
           "uid": 44444444,
           "nick": "user4",
-          "time": {
-            "$date": 1671443640112
-          }      
+          "time": 1671443640      
         }
       ]
     }
