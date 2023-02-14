@@ -4,10 +4,6 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 - **token** (*string*) - user token  
 ### Required for specific methods  
 - **appid** (*int*) - the application id, you can see this parametr in [GaijinCentral](https://central-admin.gaijin.net) in *Application* tab see *External IDs* value.
-- **apprUid** (*int*) - the unique identifier of the user for sending a friendship request
-- **requestorUid** (*int*) - the unique identifier of the user who sent the friendship request
-- **groupName** (*string*) - the name of the game
-- **comment** (*string*) - just a comment for some action
 
 ## Client methods  
 ### Login
@@ -18,7 +14,7 @@ For work with contact, the user must log in to the contact server. Without this,
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "appid": 1222,
+    "appid": 1197,
     "token": "user token"
   }
 }
@@ -44,16 +40,19 @@ NOTE: The following fields are present in response, but not supported:
 </details>
 
 ## Get contact list
-Action return the contact list for the user. Contact list is the map with key like `#TycoonCity#requestsToMe`  
-  - `#TycoonCity` - the first part of the key is the game name
-  - `#requestsToMe` - the second part of the key is the [contact status](#contact-status) 
-
+Action return the contact list for the user.
+Specific action parameters:
+- **groups** (*int*) - works like filter, response contains only groups that are contained in the _groups_ parameter. If the _groups_ parameter is not defined, the response contains all groups allowed for the game.
+- **statuses** (*int*) - works like filter, response contains only statuses that are contained in the _statuses_ parameter. If the _statuses_ parameter is not defined, the response contains all types. See [status description]
 ```js
 {
-  "method": "cln_get_contact_lists_ext",
+  "method": "GetContacts",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
+    "appid": 1197,
+    "groups": ["Dungeon"],
+    "statuses": ["requestsToMe"],
     "token": "user token"
   }
 }
@@ -67,28 +66,33 @@ Action return the contact list for the user. Contact list is the map with key li
   "jsonrpc": "2.0",
   "id": "912eb0e0-853e-47d6-a519-49dcb4b7e604",
   "result": {
-    "#TycoonCity#requestsToMe": [
-      {
-        "uid": 118904222,
-        "nick": "test260",
-        "time": {
-       "$date": 1671443640722
-      }
-    ],
-    "#TycoonCity#approved": [
-      {
-        "uid": 16929170,
-        "nick": "test217",
-        "time": {
-       "$date": 1671443640315
-      },
-      {
-        "uid": 16929150,
-        "nick": "test199",
-        "time": {
-       "$date": 1671443640112
-      }
-    ]
+    "Dungeon": {  //group
+      "requestsToMe": [  //status
+        {
+          "uid": 11111111,
+          "nick": "user1",
+          "time": {
+            "$date": 1671443640722
+          }
+        }
+      ],
+      "approved": [  //status
+        {
+          "uid": 33333333,
+          "nick": "user3",
+          "time": {
+            "$date": 1671443640315
+          }
+        },
+        {
+          "uid": 44444444,
+          "nick": "user4",
+          "time": {
+            "$date": 1671443640112
+          }      
+        }
+      ]
+    }
   }
 }
 ```
@@ -96,8 +100,11 @@ Action return the contact list for the user. Contact list is the map with key li
 </details>
 
 ## Client methods to change the status of contact 
-All actions in this part return "OK" or error
+### Action parameters required for all methods in this section:
+- **uid** (*int*) - the unique identifier of another user
+- **group** (*string*) - the name of the group, now allowed only one group equal to the name of the game
 
+All actions in this part return "OK" or error
 <details>
 <summary><b>"OK" Response</b></summary>
 
@@ -127,112 +134,125 @@ All actions in this part return "OK" or error
 
 </details>
 
-### Friend request
-User id for the friend request specified in the *apprUser* parameter
+In the examples below all actions are sent by two users:  
+ - **user1** with uid: 11111111 sent friendship request.  
+ - **user2** with uid: 22222222 who approves or rejects friendship request.  
+
+### Friend request 
+User id for the friend request specified in the *uid* parameter.  
+**user1** send friendship request:  
 ```js
 {
-  "method": "cln_request_for_contact",
+  "method": "FriendshipRequest",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "apprUid": 16929100,
-    "comment": "frendship test request",
-    "groupName": "TycoonCity" 
+    "appid": 1197,
+    "token": "user1 token",
+    "uid": 22222222,
+    "group": "Dungeon" 
   }
 }
 ```
 
-### Cancel friend request
-Cancel a friend request to the user specified in the *apprUser* parameter
+### Cancel friendsip request
+Cancel a friendsip request to the user specified in the *uid* parameter.
+**user1** cancel friendship request:  
 ```js
 {
-  "method": "cln_cancel_request_for_contact",
+  "method": "CancelFriendshipRequest",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "apprUid": 16929100,
-    "groupName": "TycoonCity"
+    "appid": 1197,
+    "token": "user1 token",
+    "uid": 22222222,
+    "group": "Dungeon"
   }
 }
 ```
 
 ### Approve friend request
-Approve a friend request from the user specified in the *requestorUid* parameter
+Approve a friend request from the user specified in the *uid* parameter
+**user2** approve friendship request from user1:  
 ```js
 {
-  "method": "cln_approve_request_for_contact",
+  "method": "ApproveFriendship",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "requestorUid": 16929110,
-    "groupName": "TycoonCity"
+    "appid": 1197,
+    "token": "user2 token",
+    "uid": 11111111,
+    "group": "Dungeon"
   }
 }
 ```
 
-### Reject friend request
-Reject a friend request from the user specified in the *requestorUid* parameter
+### Reject friendship request
+Reject a friendship request from the user specified in the *uid* parameter.  
+**user2** reject friendship request from user1:  
 ```js
 {
-  "method": "cln_reject_request_for_contact",
+  "method": "RejectFriendship",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "requestorUid": 16929110,
-    "groupName": "TycoonCity",
-    "comment": "reject friendship test request"
+    "appid": 1197,
+    "token": "user2 token",
+    "uid": 11111111,
+    "group": "Dungeon"
   }
 }
 ```
 
 ### Delete user from friend list
-Delete the user, specified in the *requestorUid* parameter, from friends list
+Delete the user, specified in the *uid* parameter, from friends list
+**user1** delete user2 from friend list:
 ```js
 {
-  "method": "cln_break_approval_contact",
+  "method": "DeleteFriend",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "requestorUid": 16929110,
-    "groupName": "TycoonCity",
-    "comment": "break_test"
+    "appid": 1197,
+    "token": "user1 token",
+    "uid": 22222222,
+    "group": "Dungeon",
   }
 }
 ```
 
 ### Add to blacklist
-Added the user, specified in the *requestorUid* parameter, to the blacklist
+Added the user, specified in the *uid* parameter, to the blacklist
+**user1** add user2 to the blacklist:
 ```js
 {
-  "method": "cln_blacklist_request_for_contact",
+  "method": "AddToBlackList",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token", 
-    "requestorUid": 16929110,
-    "groupName": "TycoonCity",
-    "comment": "black_test"
+    "appid": 1197,
+    "token": "user1 token", 
+    "uid": 22222222,
+    "group": "Dungeon"
   }
 }
 ```
 
 ### Remove from blacklist
-Remove the user, specified in the *requestorUid* parameter, from blacklist
+Remove the user, specified in the *uid* parameter, from blacklist
+**user1** remove user2 from blacklist:
 ```js
 {
-  "method": "cln_remove_from_blacklist_for_contact",
+  "method": "RemoveFromBlackList",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
-    "token": "user token",
-    "requestorUid": 16929110,
-    "groupName": "TycoonCity",
-    "comment": "test"
+    "appid": 1197,
+    "token": "user1 token",
+    "requestorUid": 22222222,
+    "groupName": "Dungeon"
   }
 }
 ```
@@ -240,7 +260,7 @@ Remove the user, specified in the *requestorUid* parameter, from blacklist
 
 ## Contact status
 
-### Possible contact status values:
+### Possible contact type values:
 - `#requestsToMe` - the status of the user who received the friend request
 - `#myRequests` - the status of the user who send the friend request
 - `#approved` - status means users are friends
