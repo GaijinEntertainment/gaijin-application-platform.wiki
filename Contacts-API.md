@@ -9,7 +9,7 @@ Contact API uses [json-rpc protocol](https://www.jsonrpc.org/specification).
 For work with contact, the user must log in to the contact server. Without this, the contacts API may not work properly.
 ```js
 {
-  "method": "cln_cs_login",
+  "method": "Login",
   "id": "request id",
   "jsonrpc": "2.0",
   "params": {
@@ -20,19 +20,16 @@ For work with contact, the user must log in to the contact server. Without this,
 ```
 <details>
 <summary><b>Response</b></summary>
-NOTE: The following fields are present in response, but deprecated:
-- chardToken
 
 ```js
 {
-  "chardToken": 212969517706894,
   "user_id": 16929100,
   "nick": "test156",
   "login": {
     "first": 1670923278,
     "last": 1670926150
   },
-  "externalid": []
+  "externalid": [] //external data from steam and consoles 
 }
 ```
 
