@@ -23,8 +23,8 @@ For work with contact, the user must log in to the contact server. Without this,
 
 ```js
 {
-  "user_id": 16929100,
-  "nick": "test156",
+  "user_id": 11111111,
+  "nick": "user1",
   "login": {
     "first": 1670923278,
     "last": 1670926150
